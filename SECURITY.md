@@ -50,6 +50,7 @@ Please give us a chance to release a fix before you publish details.
 - The app: OCR, page reading, the analyzer, the settings window and the bar.
 - The browser extension and the native messaging host.
 - The AI connections (Claude Code, the Anthropic API and OpenAI-compatible services) and how API keys are stored.
+- The links to the Internetová jazyková příručka that the bar shows.
 - The Debian, Arch, RPM (Fedora, RHEL, openSUSE) and macOS packages and installers, and the experimental Windows
   installer.
 
