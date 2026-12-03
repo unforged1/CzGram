@@ -297,6 +297,19 @@ dashboard; not the upstream provider keys). Then press **Load models**. Recognis
 under its own privacy terms. A free-tier proxy may pass it on to several upstream companies, so don't use one for
 anything private. An `http://` address that isn't on this computer isn't encrypted, and settings warns about it.
 
+The address is the service's base URL, the part before `/chat/completions` (a pasted full URL is trimmed for you).
+For example, a Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) goes with
+`https://generativelanguage.googleapis.com/v1beta/openai`:
+
+| Service | Address | Key from |
+| --- | --- | --- |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | Google AI Studio |
+| OpenAI | `https://api.openai.com/v1` | platform.openai.com |
+| OpenRouter | `https://openrouter.ai/api/v1` | openrouter.ai |
+| Groq | `https://api.groq.com/openai/v1` | console.groq.com |
+| Mistral | `https://api.mistral.ai/v1` | console.mistral.ai |
+| Ollama (on this computer) | `http://localhost:11434/v1` | No key needed |
+
 Keys are stored in `~/.config/czgram/config.json`, readable only by you.
 </details>
 
