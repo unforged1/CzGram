@@ -363,6 +363,12 @@ def analyze_in_order(lines, lang="en", limit=40):
 
 def analyze(lines, lang="en", limit=8):
     """Returns result dicts ready for the UI, gaps before plain questions."""
+    from .proofread import find as find_proofreading  # here: proofread imports this module
+    lines = list(lines)
+    proofreading = find_proofreading(lines, lang)
+    if proofreading:
+        # The whole passage is one task ("mark every mistake"), not gaps to fill.
+        return [proofreading]
     items, seen = [], set()
     for raw in lines:
         line = " ".join(raw.split())

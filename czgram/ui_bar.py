@@ -624,6 +624,7 @@ class Bar:
                               "options": item.get("options", []),
                               "context": item.get("context", ""),
                               "selected": item.get("selected", False),
+                              "kind": item.get("kind", ""), "instruction": item.get("instruction", ""),
                               "exercise": item.get("exercise", "")}).encode()
         self.ai = Child(self.root, ["czgram.ai"], self._on_ai_message, self._on_ai_exit, payload)
         if self.mascot and not self.pending:
