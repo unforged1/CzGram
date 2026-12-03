@@ -7,7 +7,7 @@ import threading
 import tkinter as tk
 from tkinter import ttk
 
-from . import claude_code, config, external, install, ipc, ocr, usage
+from . import claude_code, config, external, ijp, install, ipc, ocr, usage
 from .macos import key_text
 
 BG = "#F4F1EA"
@@ -59,6 +59,7 @@ class ConfigWindow:
             "model": tk.StringVar(value=self.cfg["model"]),
             "bind_printscreen": tk.BooleanVar(value=self.cfg["bind_printscreen"]),
             "bulk_key": tk.StringVar(value=config.bulk_key(self.cfg)),
+            "ijp_check": tk.StringVar(value=ijp.mode(self.cfg)),
         }
         body = ttk.Frame(self.root, padding=18)
         body.pack(fill="both", expand=True)
@@ -138,6 +139,14 @@ class ConfigWindow:
         ttk.Label(lang, text="Language:").pack(side="left", padx=(0, 8))
         ttk.Radiobutton(lang, text="English", value="en", variable=v["language"]).pack(side="left")
         ttk.Radiobutton(lang, text="Čeština", value="cs", variable=v["language"]).pack(side="left", padx=8)
+        check = ttk.Frame(right)
+        check.pack(anchor="w", pady=(4, 0))
+        ttk.Label(check, text="Check in the IJP:").pack(side="left", padx=(0, 8))
+        for value, label in (("off", "Off"), ("auto", "When needed"), ("always", "Always")):
+            ttk.Radiobutton(check, text=label, value=value, variable=v["ijp_check"]).pack(side="left", padx=(0, 8))
+        self._note(right, "Answers follow the Internetová jazyková příručka (prirucka.ujc.cas.cz), and the bar "
+                          "links the word to look up there: always, or when the rules can't decide or the AI "
+                          "isn't sure. CzGram never contacts the site; the link opens it in your browser.")
 
         self._section(right, "AI answers (optional)")
         ttk.Checkbutton(right, text="Ask an AI for specific answers", variable=v["use_claude"],
