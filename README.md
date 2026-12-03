@@ -163,6 +163,26 @@ exercise and press **PrintScreen**. The bar appears at the top of the screen; pr
 Uninstall with `sudo apt remove czgram` (Debian-based), `sudo pacman -R czgram` (Arch-based) or
 `bash packaging/macos/uninstall.sh` (macOS).
 
+<a id="updating"></a>
+
+### 🔄 Updating
+
+Open a terminal in the `CzGram` folder you cloned, run `git pull`, then install again the same way. Your settings,
+keys and token counts stay as they are.
+
+| System | After `git pull` |
+| --- | --- |
+| Debian, Ubuntu, Kali | `sh packaging/build_deb.sh`, then `sudo apt install ./dist/czgram_…_all.deb` with the file the build names |
+| Arch, Manjaro, EndeavourOS | `cd packaging/arch && makepkg -si` |
+| Fedora, RHEL, Rocky, AlmaLinux | `sh packaging/rpm/build_rpm.sh`, then `sudo dnf install ./dist/czgram-….noarch.rpm` with the file the build names |
+| openSUSE | `sh packaging/rpm/build_rpm.sh`, then `sudo zypper install --allow-unsigned-rpm ./dist/czgram-….noarch.rpm` |
+| macOS | `bash packaging/macos/install.sh` |
+| Windows | `powershell -ExecutionPolicy Bypass -File packaging\windows\install.ps1` (with a ZIP download, download the `windows` branch again first) |
+
+Then sign out and back in, or restart: a bar or key listener that's already running keeps the old version until then.
+Reload the browser extension too (Reload in `chrome://extensions`, or load it again in Firefox), since it may have
+changed.
+
 ## ⚙️ Settings
 
 | Option | What it does |
