@@ -219,6 +219,7 @@ Uninstall with `sudo apt remove czgram` (Debian-based), `sudo pacman -R czgram` 
 | Claude mascot | Animated, typed-out explanation. Click it to skip the animation. |
 | Language | Explanations in English or Czech. |
 | Bulk mode shortcut | The key to double-tap to confirm bulk mode: Alt (default), Ctrl or Shift. |
+| Check in the IJP | Off, When needed (default) or Always: answers follow the Internetová jazyková příručka, and the bar links the word to look up there. See [below](#ijp). |
 | AI answers | Optional, off by default. Gives a specific answer in place of the general rule. |
 
 ## 🧭 Modes
@@ -354,6 +355,26 @@ For example, a Gemini key from [Google AI Studio](https://aistudio.google.com/ap
 Keys are stored in `~/.config/czgram/config.json`, readable only by you.
 </details>
 
+<a id="ijp"></a>
+
+### 📖 Checking in the Internetová jazyková příručka
+
+The [Internetová jazyková příručka](https://prirucka.ujc.cas.cz) (IJP) of the Czech Language Institute (ÚJČ AV ČR)
+is the reference for Czech spelling and grammar. Under **Check in the IJP** in settings:
+
+| Setting | What happens |
+| --- | --- |
+| **When needed** (default) | AI answers follow the IJP's codification. When the offline rules can't decide an item, or the AI isn't sure about a word (its spelling, vowel length, capital letter or an accepted variant), the bar shows **📖 Check in IJP: *word*** under the answer. |
+| **Always** | The same, and every answer gets the link. In bulk mode, every answer in the set. |
+| **Off** | No IJP instructions and no link. |
+
+Click the link to open that word's IJP page in your browser. Without AI answers, the bar links a highlighted word, or
+a gap's word with the offline rules' letter filled in, as it's written (the AI names the dictionary form).
+
+CzGram doesn't read the IJP itself, and the AI can't open it either: the site doesn't allow programs to look words
+up (its `robots.txt`), and its legal notice allows copying its content only with ÚJČ's consent. So the AI is told to
+follow the IJP and never to claim it checked it, and the check itself is the page you open.
+
 ### 🔢 Tracking Claude tokens
 
 Settings shows the tokens CzGram's Claude lookups have used today, over 7 days and overall. The bar shows each answer's count,
@@ -390,7 +411,8 @@ capital-letter choice.
 
 Offline by default: screenshots stay in memory and aren't saved. (The Wayland portal writes a file,
 which is deleted immediately.) If you turn on AI answers, the recognised text of each item you view is sent
-to the service you chose. Only that text is sent, never the image.
+to the service you chose. Only that text is sent, never the image. CzGram doesn't contact the Internetová jazyková
+příručka; when you click a **Check in IJP** link, your browser opens that word's page there.
 
 <a id="security"></a>
 
@@ -403,6 +425,7 @@ data on your computer and out of reach of web pages.
 | --- | --- |
 | 🔑 API keys | Stored in `~/.config/czgram/config.json`, readable only by you, masked in settings and never logged. |
 | 🤖 Claude Code | Runs with no tools, no MCP servers, no settings and no API key from your environment, in an empty folder. Text on screen can only change the answer, never make it act. |
+| 📖 IJP links | Only a word or short phrase of letters becomes a link, always to prirucka.ujc.cas.cz, so a page can't plant a link to anywhere else. It opens only when you click it. |
 | 🌐 Other AI providers | Redirects are refused, so your key is never resent to another address. Unencrypted `http://` addresses off your computer get a warning. |
 | 🧩 Browser connector | Reads the active tab only when CzGram asks. It skips password, card, one-time-code and hidden fields, and sends at most 20 frames and 1 MB per page. For bulk mode it counts double taps of the chosen key and answers, without recording which keys, text or choices. |
 | 🔌 Local sockets | Private to your user from the moment they're created, inside a folder only you can open. Oversized messages are refused. On Windows, named pipes with random names, where both ends must prove they hold a key kept in your private AppData folder. |

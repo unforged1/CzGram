@@ -22,6 +22,7 @@ DEFAULTS = {
     "custom_model": "",
     "bind_printscreen": True,
     "bulk_key": "Alt",          # double-tapped in the browser to accept bulk mode: see BULK_KEYS
+    "ijp_check": "auto",        # point to the Internetová jazyková příručka: "off" | "auto" | "always"
 }
 
 # Keys a double tap can confirm bulk mode with, as browsers name them, and how the bar shows them.
